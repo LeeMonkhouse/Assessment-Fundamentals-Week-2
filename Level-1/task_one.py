@@ -1,7 +1,10 @@
+'''Task one'''
 from datetime import date
 
 
 class Trainee():
+    '''Trainee class'''
+
     def __init__(self, name: str, email: str, date_of_birth: date) -> None:
         self.name = name
         self.email = email
@@ -9,17 +12,27 @@ class Trainee():
         self.assessments: list[Assessment] = []
 
     def get_age(self) -> int:
+        '''Get trainee age'''
         today = date.today()
-        return today.year - self.date_of_birth.year - ((today.month, today.day) < (self.date_of_birth.month, self.date_of_birth.day))
+        return today.year - self.date_of_birth.year - \
+            ((today.month, today.day) <
+             (self.date_of_birth.month, self.date_of_birth.day))
 
     def add_assessment(self, new_assessment: Assessment) -> None:
+        '''Add an assessment to list'''
+        if not isinstance(new_assessment, Assessment):
+            raise TypeError("Not a kind of assessment!")
         self.assessments.append(new_assessment)
 
     def get_assessment(self, name_of_assessment: str) -> Assessment:
-        return next((assess for assess in self.assessments if assess.name == name_of_assessment), None)
+        '''Get a specific assessment by name'''
+        return next((assess for assess in self.assessments
+                     if assess.name == name_of_assessment), None)
 
 
 class Assessment():
+    '''Assessment class'''
+
     def __init__(self, name: str, type: str, score: float):
         self.name = name
         if type not in ["multiple-choice", "technical", "presentation"]:
